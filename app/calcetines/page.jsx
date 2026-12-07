@@ -1,14 +1,13 @@
 import Link from 'next/link';
 import ReportSockForm from '../../components/ReportSockForm';
-import { formatDate, getSocks } from '../../lib/socks';
+import { fetchSocks } from '../../lib/api';
+import { formatDate } from '../../lib/socks';
 
 export const metadata = { title: 'Colección' };
-// Los datos cambian en tiempo de ejecución (POST), así que no se prerenderiza en el build.
-export const dynamic = 'force-dynamic';
 
-// Server Component: lee los datos en el servidor y solo envía HTML; el formulario es la única isla de cliente.
+// Server Component: hace fetch al API en el servidor y solo envía HTML; el formulario es la única isla de cliente.
 export default async function CalcetinesPage() {
-  const socks = await getSocks();
+  const socks = await fetchSocks();
   return (
     <>
       <h1 className="text-3xl font-bold">La colección ({socks.length} {socks.length === 1 ? 'pieza' : 'piezas'})</h1>

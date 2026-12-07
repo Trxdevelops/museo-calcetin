@@ -1,14 +1,15 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { formatDate, getSock } from '../../../lib/socks';
+import { fetchSocks } from '../../../lib/api';
+import { formatDate } from '../../../lib/socks';
 
 export async function generateMetadata({ params }) {
-  const sock = await getSock((await params).slug);
+  const sock = await fetchSocks(`/${encodeURIComponent((await params).slug)}`);
   return sock ? { title: sock.name, description: sock.story } : { title: 'Calcetín no encontrado' };
 }
 
 export default async function SockPage({ params }) {
-  const sock = await getSock((await params).slug);
+  const sock = await fetchSocks(`/${encodeURIComponent((await params).slug)}`);
   if (!sock) notFound();
   return (
     <article className="space-y-2">
